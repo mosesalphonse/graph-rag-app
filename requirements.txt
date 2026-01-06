@@ -1,0 +1,6 @@
+langchain
+langchain-groq
+langchain-google-genai
+langchain-neo4j
+pydantic-settings
+python-dotenv

@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graph-rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: graph-rag
+  template:
+    metadata:
+      labels:
+        app: graph-rag
+    spec:
+      containers:
+      - name: graph-rag
+        image: graph-rag:latest
+        resources:
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+        envFrom:
+        - configMapRef:
+            name: rag-config
+        volumeMounts:
+        - name: data-input
+          mountPath: /input
+      volumes:
+      - name: data-input
+        hostPath:
+          path: /mnt/data/rag_input
